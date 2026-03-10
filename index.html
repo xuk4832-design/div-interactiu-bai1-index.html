@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .caja{
+            height: 100px;
+            width: 100px;
+            border: solid 1px #333;
+            margin-left: 800px;
+        }
+        .fondo-rojo{
+            background-color: red;
+        }
+        .fondo-negro{
+            background-color: rgb(127, 124, 124);   
+        }
+        .fondo-azul{
+            background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <input id="color" type="text" placeholder="Escribe el color">
+    <button id="btn">Enviar</button>
+    <div class="caja" id="caja"></div>
+    <script>
+        const color = document.querySelector ("#color")
+        const btn = document.querySelector ("#btn")
+        const caja = document.querySelector ("#caja")
+        console.log(color, btn, caja)
+
+    btn.addEventListener("click", moustra)
+    function moustra(){
+        if(color.value === ""){
+            caja.classList.add("fondo-negro")
+            caja.classList.remove("fondo-azul")
+            caja.classList.remove("fondo-rojo")
+            caja.innerHTML = ("No hay color")
+
+        } if(color.value === "rojo"){ 
+            caja.classList.add("fondo-rojo")
+            caja.classList.remove("fondo-negro")
+            caja.classList.remove("fondo-azul")
+            caja.innerHTML = ("rojo")
+
+        } if(color.value === "azul"){ 
+            caja.classList.add("fondo-azul")
+            caja.classList.remove("fondo-negro")
+            caja.classList.remove("fondo-rojo")
+            caja.innerHTML =  ("azul")
+        }
+    }
+    </script>
+</body>
+</html>
